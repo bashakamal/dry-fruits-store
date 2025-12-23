@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuts Business Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Nuts Business</h1>
+    <div id="connection-status" class="status-indicator">Checking connection…</div>
+  </header>
+
+  <main class="app-main">
+    <!-- SALES / PRODUCTS TAB -->
+    <section class="tab-panel active" id="tab-sales">
+      <h2>Products & Sales</h2>
+      <div class="products-grid" id="products-grid">
+        <!-- Product cards rendered by app.js -->
+      </div>
+
+      <section class="sale-summary">
+        <h3>Last Sale</h3>
+        <div id="last-sale-details" class="card muted">No sales yet.</div>
+      </section>
+    </section>
+
+    <!-- DASHBOARD TAB -->
+    <section class="tab-panel" id="tab-dashboard">
+      <h2>Dashboard</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>Today Sales</h3>
+          <p id="today-sales-amount">₹0</p>
+        </div>
+        <div class="stat-card">
+          <h3>Today Expenses</h3>
+          <p id="today-expenses-amount">₹0</p>
+        </div>
+        <div class="stat-card">
+          <h3>Today Profit</h3>
+          <p id="today-profit-amount">₹0</p>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>Month Sales</h3>
+          <p id="month-sales-amount">₹0</p>
+        </div>
+        <div class="stat-card">
+          <h3>Month Expenses</h3>
+          <p id="month-expenses-amount">₹0</p>
+        </div>
+        <div class="stat-card">
+          <h3>Month Profit</h3>
+          <p id="month-profit-amount">₹0</p>
+        </div>
+      </div>
+
+      <section class="card">
+        <h3>Stock Summary</h3>
+        <ul id="dashboard-stock-list" class="simple-list"></ul>
+      </section>
+    </section>
+
+    <!-- EXPENSES TAB -->
+    <section class="tab-panel" id="tab-expenses">
+      <h2>Expenses</h2>
+      <form id="expense-form" class="card form-card">
+        <div class="form-group">
+          <label for="expense-date">Date</label>
+          <input type="date" id="expense-date" required />
+        </div>
+        <div class="form-group">
+          <label for="expense-description">Description</label>
+          <input type="text" id="expense-description" placeholder="Packing, rent, transport…" required />
+        </div>
+        <div class="form-group">
+          <label for="expense-amount">Amount (₹)</label>
+          <input type="number" id="expense-amount" min="0" step="1" required />
+        </div>
+        <button type="submit" class="btn-primary">Add Expense</button>
+      </form>
+
+      <section class="card">
+        <h3>Recent Expenses</h3>
+        <ul id="recent-expenses-list" class="simple-list"></ul>
+      </section>
+    </section>
+
+    <!-- STOCK TAB -->
+    <section class="tab-panel" id="tab-stock">
+      <h2>Stock Management</h2>
+      <form id="stock-form" class="card form-card">
+        <p class="muted">Set or update current stock (in 250g packs).</p>
+        <div id="stock-inputs" class="stock-grid">
+          <!-- Stock inputs rendered by app.js -->
+        </div>
+        <button type="submit" class="btn-primary">Save Stock</button>
+      </form>
+
+      <section class="card">
+        <h3>Low Stock Alerts</h3>
+        <ul id="low-stock-list" class="simple-list"></ul>
+      </section>
+    </section>
+
+    <!-- HEALTH BENEFITS TAB -->
+    <section class="tab-panel" id="tab-health">
+      <h2>Health Benefits</h2>
+      <div class="card">
+        <h3>Cashew</h3>
+        <ul>
+          <li>Good source of healthy fats and plant protein.</li>
+          <li>Supports heart health when eaten in moderation.</li>
+          <li>Rich in minerals like magnesium and copper.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Almond</h3>
+        <ul>
+          <li>High in vitamin E, good for skin and hair.</li>
+          <li>Helps manage cholesterol levels.</li>
+          <li>Provides long-lasting energy and fibre.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Pista (Pistachio)</h3>
+        <ul>
+          <li>Supports heart health with good fats.</li>
+          <li>Rich in antioxidants and B vitamins.</li>
+          <li>Good snack for weight management.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Dates</h3>
+        <ul>
+          <li>Natural instant energy booster.</li>
+          <li>Good for digestion due to fibre.</li>
+          <li>Contains iron and potassium.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Black Raisins</h3>
+        <ul>
+          <li>Helps improve haemoglobin levels.</li>
+          <li>Supports digestion and gut health.</li>
+          <li>Natural sweetness, good alternative to sweets.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Fig (Anjeer)</h3>
+        <ul>
+          <li>Rich in fibre, supports digestion.</li>
+          <li>Good source of calcium for bone health.</li>
+          <li>Helps manage blood sugar when eaten in moderation.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PAYMENT TAB -->
+    <section class="tab-panel" id="tab-payment">
+      <h2>Payment Details</h2>
+      <form id="payment-form" class="card form-card">
+        <div class="form-group">
+          <label for="upi-id">UPI ID</label>
+          <input type="text" id="upi-id" placeholder="yourname@upi" />
+        </div>
+        <div class="form-group">
+          <label for="qr-url">QR Code Image URL</label>
+          <input type="url" id="qr-url" placeholder="Link to your QR code image (optional)" />
+        </div>
+        <button type="submit" class="btn-primary">Save Payment Details</button>
+      </form>
+
+      <section class="card">
+        <h3>How to Pay</h3>
+        <ol class="simple-list numbered">
+          <li>Open your UPI app (GPay, PhonePe, Paytm, etc.).</li>
+          <li>Scan the QR code or enter the UPI ID shown below.</li>
+          <li>Confirm amount and complete the payment.</li>
+          <li>Share screenshot or transaction ID for record.</li>
+        </ol>
+      </section>
+
+      <section class="card">
+        <h3>Current Payment Info</h3>
+        <p><strong>UPI ID:</strong> <span id="display-upi-id">Not set</span></p>
+        <div id="qr-preview-wrapper">
+          <p class="muted">QR code will appear here if a URL is saved.</p>
+          <img id="qr-preview" alt="UPI QR Code" style="display:none;" />
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="tab-bar">
+    <button class="tab-button active" data-target="tab-sales">Sales</button>
+    <button class="tab-button" data-target="tab-dashboard">Dashboard</button>
+    <button class="tab-button" data-target="tab-expenses">Expenses</button>
+    <button class="tab-button" data-target="tab-stock">Stock</button>
+    <button class="tab-button" data-target="tab-health">Health</button>
+    <button class="tab-button" data-target="tab-payment">Payment</button>
+  </nav>
+
+  <!-- Toast / Status messages -->
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+
